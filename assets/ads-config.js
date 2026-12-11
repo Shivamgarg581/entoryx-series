@@ -12,7 +12,7 @@
    page, exactly as approved. When an ID is present, this loader
    injects the AdSense library once and fills each slot in place.
    ================================================================ */
-var ADSENSE_PUBLISHER_ID = "";            // <-- owner's real ID goes here
+var ADSENSE_PUBLISHER_ID = "pub-4955491745019521";   // owner's AdSense ID (set 2026-12-10)
 var AD_SLOTS = {
   "leaderboard": "",                      // below-header / hub banner
   "incontent":   "",                      // between sections on detail pages
@@ -34,12 +34,14 @@ var AD_SLOTS = {
     document.head.appendChild(s);
     slots.forEach(function (el) {
       var slotId = AD_SLOTS[el.getAttribute("data-ad-slot")] || "";
+      if (!slotId) { el.style.display = "none"; return; }  // no unit yet: stay hidden, no empty box
       el.innerHTML = "";
+      el.classList.add("ad-live");
       var ins = document.createElement("ins");
       ins.className = "adsbygoogle";
       ins.style.display = "block";
       ins.setAttribute("data-ad-client", "ca-" + ADSENSE_PUBLISHER_ID);
-      if (slotId) ins.setAttribute("data-ad-slot", slotId);
+      ins.setAttribute("data-ad-slot", slotId);
       ins.setAttribute("data-ad-format", "auto");
       ins.setAttribute("data-full-width-responsive", "true");
       el.appendChild(ins);
@@ -66,7 +68,20 @@ var AD_SLOTS = {
   function paintToggles() {
     document.querySelectorAll(".tgl,.mini").forEach(function (b) {
       var list = read(b.dataset.kind === "fav" ? FKEY : LKEY, []);
-      b.setAttribute("aria-pressed", has(list, b.dataset.slug) ? "true" : "false");
+      var on = has(list, b.dataset.slug);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      // Keep the visible label in sync with the saved state — a saved
+      // Watch Later / Favourite button must not keep reading as unsaved.
+      var isMini = b.classList.contains("mini");
+      var label;
+      if (b.dataset.kind === "fav") label = on ? (isMini ? "✓ Saved" : " Favourite ✓") : (isMini ? "♥ Save" : " Favourite");
+      else label = on ? (isMini ? "✓ Saved" : " Watch Later ✓") : (isMini ? "+ Later" : " Watch Later");
+      var node = null;
+      for (var i = b.childNodes.length - 1; i >= 0; i--) {
+        if (b.childNodes[i].nodeType === 3 && b.childNodes[i].textContent.trim()) { node = b.childNodes[i]; break; }
+      }
+      if (node) node.textContent = label;
+      else if (isMini) b.textContent = label;
     });
   }
   function toggle(kind, item) {
@@ -226,9 +241,14 @@ var AD_SLOTS = {
   var sInput = document.getElementById("search-input"), sResults = document.getElementById("search-results"), sCount = document.getElementById("search-count");
   if (sInput && sResults) {
     var indexLoaded = false, indexLoading = false;
-    function runSearch() {
-      var q = sInput.value.trim().toLowerCase();
-      if (!q) { sResults.innerHTML = ""; if (sCount) sCount.textContent = ""; return; }
+    function runSearch(fromSubmit) {
+      var qRaw = sInput.value.trim();
+      var q = qRaw.toLowerCase();
+      if (!q) {
+        sResults.innerHTML = "";
+        if (sCount) sCount.textContent = fromSubmit ? "Please type a film, series, song or name first — the search box is empty." : "";
+        return;
+      }
       if (!window.ENTORYX_INDEX) {
         if (!indexLoading) {
           indexLoading = true;
@@ -247,13 +267,13 @@ var AD_SLOTS = {
         if (e[0].toLowerCase().indexOf(q) !== -1) hits.push(e);
       }
       if (sCount) sCount.textContent = hits.length ? (hits.length + (hits.length === 60 ? "+" : "") + " match(es) in the indexed catalogue") : "No matches in the indexed catalogue — try the browse sections.";
-      sResults.innerHTML = hits.map(function (e) {
+      sResults.innerHTML = hits.length ? hits.map(function (e) {
         return '<a href="' + esc(e[2]) + '"><span class="tp">' + esc(e[3]) + '</span><span class="tt">' + esc(e[0]) + '</span><span class="tm">' + esc(e[1] || "") + "</span></a>";
-      }).join("");
+      }).join("") : '<div class="nores">No results for &ldquo;' + esc(qRaw) + '&rdquo; in the indexed catalogue. Check the spelling, or browse the Movies, Series, Music and Celebrities sections.</div>';
     }
-    sInput.addEventListener("input", runSearch);
+    sInput.addEventListener("input", function () { runSearch(false); });
     var form = document.getElementById("search-form");
-    if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); runSearch(); });
+    if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); runSearch(true); });
   }
 
   /* ---------------- boot ------------------------------------------- */
@@ -262,4 +282,129 @@ var AD_SLOTS = {
   renderSaved();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAds);
   else initAds();
+})();
+
+/* ================================================================
+   ENTORYX — settings, recently viewed, browse filters, shortcuts
+   (added 2026-12-10; all state stays in this browser)
+   ================================================================ */
+(function () {
+  "use strict";
+  var SKEY = "entoryx:settings", RKEY = "entoryx:recent";
+  function read(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+  function write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  /* ---------------- settings: text size + motion ----------------- */
+  var settings = read(SKEY, {});
+  function applySettings() {
+    document.documentElement.classList.toggle("bigtext", settings.text === "large");
+    document.documentElement.classList.toggle("nomotion", settings.motion === "reduced");
+    document.querySelectorAll("[data-set-text]").forEach(function (b) {
+      var on = (b.getAttribute("data-set-text") === "large") === (settings.text === "large");
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("[data-set-motion]").forEach(function (b) {
+      var on = (b.getAttribute("data-set-motion") === "reduced") === (settings.motion === "reduced");
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-set-text]").forEach(function (b) {
+    b.addEventListener("click", function () { settings.text = b.getAttribute("data-set-text"); write(SKEY, settings); applySettings(); });
+  });
+  document.querySelectorAll("[data-set-motion]").forEach(function (b) {
+    b.addEventListener("click", function () { settings.motion = b.getAttribute("data-set-motion"); write(SKEY, settings); applySettings(); });
+  });
+  document.querySelectorAll("[data-clear-data]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      ["entoryx:favs", "entoryx:later", "entoryx:collections", RKEY, SKEY].forEach(function (k) {
+        try { localStorage.removeItem(k); } catch (e) {}
+      });
+      location.reload();
+    });
+  });
+  applySettings();
+
+  /* ---------------- recently viewed ------------------------------ */
+  var tgl = document.querySelector(".tgl[data-slug]");
+  if (tgl) {
+    var item = { slug: tgl.getAttribute("data-slug"), title: tgl.getAttribute("data-title"),
+                 url: tgl.getAttribute("data-url"), type: tgl.getAttribute("data-type") };
+    if (item.slug && item.title) {
+      var rec = read(RKEY, []).filter(function (x) { return x.slug !== item.slug; });
+      rec.unshift(item); write(RKEY, rec.slice(0, 12));
+    }
+  }
+  var recSec = document.querySelector("[data-recent-sec]");
+  if (recSec) {
+    var items = read(RKEY, []);
+    if (items.length) {
+      var grid = recSec.querySelector("[data-recent-grid]");
+      grid.innerHTML = items.map(function (x) {
+        return '<article class="card"><a href="' + esc(x.url) + '"><div class="poster">' +
+          '<div class="artfill" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)"></div>' +
+          '<div class="pt">' + esc(x.title) + '</div></div>' +
+          '<div class="ct">' + esc(x.title) + '</div><div class="cm">' + esc(x.type || "") + '</div></a></article>';
+      }).join("");
+      recSec.hidden = false;
+    }
+  }
+
+  /* ---------------- browse filter bars --------------------------- */
+  document.querySelectorAll(".filterbar").forEach(function (bar) {
+    var grid = bar.parentElement.querySelector(".grid");
+    if (!grid) return;
+    var cards = Array.prototype.slice.call(grid.children);
+    var count = bar.querySelector("[data-fcount]");
+    function val(name) { var s = bar.querySelector('[data-f="' + name + '"]'); return s ? s.value : ""; }
+    function apply() {
+      var genre = val("genre"), decade = val("decade"), lang = val("lang"), occ = val("occ"), sort = val("sort");
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = true, d = c.dataset;
+        if (genre && (d.genres || "").split("|").indexOf(genre) === -1) ok = false;
+        if (decade && (!d.year || Math.floor(parseInt(d.year, 10) / 10) * 10 !== parseInt(decade, 10))) ok = false;
+        if (lang && (d.lang || "").split("|").indexOf(lang) === -1) ok = false;
+        if (occ && (d.occ || "").split("|").indexOf(occ) === -1) ok = false;
+        c.style.display = ok ? "" : "none"; if (ok) shown++;
+      });
+      if (sort) {
+        var key = { "gross": "gross", "year-desc": "year", "year-asc": "year", "title": "title",
+                    "credits": "credits", "credits-asc": "credits", "name": "name" }[sort];
+        var dir = (sort === "year-asc" || sort === "credits-asc") ? 1 : -1;
+        var sorted = cards.slice().sort(function (a, b) {
+          var av = a.dataset[key], bv = b.dataset[key];
+          if (key === "title" || key === "name") return String(av || "").localeCompare(String(bv || ""));
+          return ((parseFloat(av) || 0) - (parseFloat(bv) || 0)) * dir;
+        });
+        sorted.forEach(function (c) { grid.appendChild(c); });
+      }
+      if (count) count.textContent = shown + " of " + cards.length + " on this page";
+    }
+    bar.querySelectorAll("select").forEach(function (s) { s.addEventListener("change", apply); });
+    var jump = bar.querySelector("[data-jump]");
+    if (jump) jump.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var total = parseInt(bar.getAttribute("data-total"), 10) || 1;
+      var n = parseInt(jump.querySelector("input").value, 10);
+      if (!n || n < 1) n = 1; if (n > total) n = total;
+      var base = bar.getAttribute("data-base");
+      location.href = n <= 1 ? base : base + "/page/" + n;
+    });
+    apply();
+  });
+
+  /* ---------------- shortcuts + back to top ---------------------- */
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target, tag = (t && t.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    var s = document.querySelector("#search-input") || document.querySelector('input[type="search"]');
+    if (s) { e.preventDefault(); s.focus(); }
+  });
+  var top = document.createElement("button");
+  top.id = "toTop"; top.type = "button"; top.textContent = "↑ Top"; top.setAttribute("aria-label", "Back to top");
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: settings.motion === "reduced" ? "auto" : "smooth" }); });
+  document.body.appendChild(top);
+  window.addEventListener("scroll", function () { top.classList.toggle("show", window.scrollY > 700); }, { passive: true });
 })();
