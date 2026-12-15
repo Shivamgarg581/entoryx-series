@@ -412,3 +412,146 @@ var AD_SLOTS = {
   document.body.appendChild(top);
   window.addEventListener("scroll", function () { top.classList.toggle("show", window.scrollY > 700); }, { passive: true });
 })();
+
+/* ================================================================
+   ENTORYX — favourite / watch-later buttons for detail pages that
+   do not already carry them (entoryx-fav-inject-v1, 2026-12-15).
+   Reuses the existing local stores (entoryx:favs / entoryx:later /
+   entoryx:collections / entoryx:recent) and item shape
+   {slug,title,url,type}. Browser-only: localStorage is per-origin,
+   so a list saved on one ENTORYX section stays in this browser for
+   that section; nothing is uploaded and no account is involved.
+   Buttons are created by script only — with JavaScript off the
+   page is unchanged and no dead control is shown.
+   ================================================================ */
+(function () {
+  "use strict";
+  if (window.__entoryxFavInjectV1) return;
+  window.__entoryxFavInjectV1 = true;
+
+  var TYPES = {
+    movie: "Movie", series: "Series", person: "Person",
+    company: "Company", ceremony: "Ceremony", category: "Award category",
+    concert: "Concert", event: "Event", festival: "Festival"
+  };
+  var m = window.location.pathname.match(
+    /^\/(movie|series|person|company|ceremony|category|concert|event|festival)\/([^/]+)\/?$/);
+  if (!m) return;
+  if (document.querySelector('.tgl[data-kind="fav"]')) return; // already has buttons
+  var h1 = document.querySelector("h1");
+  if (!h1) return;
+
+  var kind = m[1];
+  var slug = (kind === "movie" || kind === "series" || kind === "person")
+    ? decodeURIComponent(m[2]) : kind + "/" + decodeURIComponent(m[2]);
+  var title = (h1.textContent || "").trim().replace(/\s+/g, " ");
+  if (!title) return;
+  var canon = document.querySelector('link[rel="canonical"]');
+  var url = (canon && canon.getAttribute("href")) ||
+    (window.location.origin + window.location.pathname);
+  url = url.replace(/\/$/, "");
+  var item = { slug: slug, title: title, url: url, type: TYPES[kind] };
+
+  var FKEY = "entoryx:favs", LKEY = "entoryx:later",
+      CKEY = "entoryx:collections", RKEY = "entoryx:recent";
+  function read(k) {
+    try { var v = JSON.parse(window.localStorage.getItem(k)); return Array.isArray(v) ? v : []; }
+    catch (e) { return []; }
+  }
+  function write(k, v) {
+    try { window.localStorage.setItem(k, JSON.stringify(v)); return true; }
+    catch (e) { return false; }
+  }
+  function has(list) { return list.some(function (x) { return x && x.slug === slug; }); }
+
+  var wrap = document.createElement("div");
+  wrap.className = "btnrow entoryx-fav-row";
+  wrap.style.marginTop = "16px";
+
+  var live = document.createElement("span");
+  live.setAttribute("role", "status");
+  live.setAttribute("aria-live", "polite");
+  live.style.cssText = "font-size:13px;opacity:.85";
+
+  function makeButton(listKey, onLabel, offLabel) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "btn glass tgl-injected";
+    function paint() {
+      var on = has(read(listKey));
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.textContent = on ? onLabel : offLabel;
+    }
+    b.addEventListener("click", function () {
+      var list = read(listKey), on = has(list);
+      list = on ? list.filter(function (x) { return x.slug !== slug; })
+                : list.concat([item]);
+      if (!write(listKey, list)) {
+        live.textContent = "Could not save in this browser (storage unavailable).";
+        return;
+      }
+      paint();
+      live.textContent = on ? "Removed from your list on this section."
+                            : "Saved in this browser for this section.";
+    });
+    paint();
+    b._paint = paint;
+    return b;
+  }
+
+  var favBtn = makeButton(FKEY, "♥ Favourite ✓", "♥ Favourite");
+  wrap.appendChild(favBtn);
+  var laterBtn = null;
+  if (kind === "movie" || kind === "series") {
+    laterBtn = makeButton(LKEY, "+ Watch Later ✓", "+ Watch Later");
+    wrap.appendChild(laterBtn);
+  }
+
+  var note = document.createElement("p");
+  note.style.cssText = "font-size:13px;opacity:.85;margin:8px 0 0";
+  note.textContent = "Saved only in this browser for this ENTORYX section — no account, nothing uploaded. ";
+
+  var exp = document.createElement("button");
+  exp.type = "button"; exp.className = "btn glass"; exp.textContent = "Export my list";
+  exp.style.cssText = "padding:6px 14px;font-size:13px";
+  exp.addEventListener("click", function () {
+    var data = {
+      app: "ENTORYX local list", version: 1, section: window.location.hostname,
+      exported: new Date().toISOString(),
+      favourites: read(FKEY), watchlater: read(LKEY), collections: read(CKEY)
+    };
+    var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "entoryx-my-list-" + window.location.hostname.split(".")[0] + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    live.textContent = "Your list for this section was exported as JSON.";
+  });
+
+  var clr = document.createElement("button");
+  clr.type = "button"; clr.className = "btn glass"; clr.textContent = "Clear saved";
+  clr.style.cssText = "padding:6px 14px;font-size:13px";
+  clr.addEventListener("click", function () {
+    if (!window.confirm("Clear your favourites, watch later and collections saved in this browser for this ENTORYX section? This cannot be undone.")) return;
+    [FKEY, LKEY, CKEY].forEach(function (k) {
+      try { window.localStorage.removeItem(k); } catch (e) {}
+    });
+    favBtn._paint(); if (laterBtn) laterBtn._paint();
+    live.textContent = "Your saved list for this section was cleared.";
+  });
+
+  note.appendChild(exp);
+  note.appendChild(document.createTextNode(" "));
+  note.appendChild(clr);
+  note.appendChild(document.createTextNode(" "));
+  note.appendChild(live);
+
+  h1.parentNode.insertBefore(wrap, h1.nextSibling);
+  wrap.parentNode.insertBefore(note, wrap.nextSibling);
+
+  // Recently viewed, same store/shape as the existing detail pages.
+  var rec = read(RKEY).filter(function (x) { return x && x.slug !== slug; });
+  rec.unshift(item);
+  write(RKEY, rec.slice(0, 12));
+})();
