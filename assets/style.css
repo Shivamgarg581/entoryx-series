@@ -336,27 +336,56 @@ ul.plain li a:hover{color:#fff}
 html.bigtext body{zoom:1.14}
 html.nomotion *,html.nomotion *::before,html.nomotion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 /*tier2-artfill*/
-.artfill.g0{background:radial-gradient(120% 140% at 15% 10%,hsl(0 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(70 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(0 45% 16%),hsl(70 50% 10%))}
-.artfill.g1{background:radial-gradient(120% 140% at 15% 10%,hsl(15 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(85 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(15 45% 16%),hsl(85 50% 10%))}
-.artfill.g2{background:radial-gradient(120% 140% at 15% 10%,hsl(30 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(100 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(30 45% 16%),hsl(100 50% 10%))}
-.artfill.g3{background:radial-gradient(120% 140% at 15% 10%,hsl(45 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(115 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(45 45% 16%),hsl(115 50% 10%))}
-.artfill.g4{background:radial-gradient(120% 140% at 15% 10%,hsl(60 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(130 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(60 45% 16%),hsl(130 50% 10%))}
-.artfill.g5{background:radial-gradient(120% 140% at 15% 10%,hsl(75 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(145 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(75 45% 16%),hsl(145 50% 10%))}
-.artfill.g6{background:radial-gradient(120% 140% at 15% 10%,hsl(90 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(160 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(90 45% 16%),hsl(160 50% 10%))}
-.artfill.g7{background:radial-gradient(120% 140% at 15% 10%,hsl(105 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(175 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(105 45% 16%),hsl(175 50% 10%))}
-.artfill.g8{background:radial-gradient(120% 140% at 15% 10%,hsl(120 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(190 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(120 45% 16%),hsl(190 50% 10%))}
-.artfill.g9{background:radial-gradient(120% 140% at 15% 10%,hsl(135 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(205 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(135 45% 16%),hsl(205 50% 10%))}
-.artfill.g10{background:radial-gradient(120% 140% at 15% 10%,hsl(150 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(220 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(150 45% 16%),hsl(220 50% 10%))}
-.artfill.g11{background:radial-gradient(120% 140% at 15% 10%,hsl(165 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(235 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(165 45% 16%),hsl(235 50% 10%))}
-.artfill.g12{background:radial-gradient(120% 140% at 15% 10%,hsl(180 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(250 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(180 45% 16%),hsl(250 50% 10%))}
-.artfill.g13{background:radial-gradient(120% 140% at 15% 10%,hsl(195 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(265 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(195 45% 16%),hsl(265 50% 10%))}
-.artfill.g14{background:radial-gradient(120% 140% at 15% 10%,hsl(210 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(280 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(210 45% 16%),hsl(280 50% 10%))}
-.artfill.g15{background:radial-gradient(120% 140% at 15% 10%,hsl(225 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(295 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(225 45% 16%),hsl(295 50% 10%))}
-.artfill.g16{background:radial-gradient(120% 140% at 15% 10%,hsl(240 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(310 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(240 45% 16%),hsl(310 50% 10%))}
-.artfill.g17{background:radial-gradient(120% 140% at 15% 10%,hsl(255 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(325 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(255 45% 16%),hsl(325 50% 10%))}
-.artfill.g18{background:radial-gradient(120% 140% at 15% 10%,hsl(270 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(340 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(270 45% 16%),hsl(340 50% 10%))}
-.artfill.g19{background:radial-gradient(120% 140% at 15% 10%,hsl(285 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(355 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(285 45% 16%),hsl(355 50% 10%))}
-.artfill.g20{background:radial-gradient(120% 140% at 15% 10%,hsl(300 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(10 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(300 45% 16%),hsl(10 50% 10%))}
-.artfill.g21{background:radial-gradient(120% 140% at 15% 10%,hsl(315 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(25 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(315 45% 16%),hsl(25 50% 10%))}
-.artfill.g22{background:radial-gradient(120% 140% at 15% 10%,hsl(330 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(40 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(330 45% 16%),hsl(40 50% 10%))}
-.artfill.g23{background:radial-gradient(120% 140% at 15% 10%,hsl(345 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(55 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(345 45% 16%),hsl(55 50% 10%))}
+.artfill.g0{--a:0;--b:70}
+.artfill.g1{--a:15;--b:85}
+.artfill.g2{--a:30;--b:100}
+.artfill.g3{--a:45;--b:115}
+.artfill.g4{--a:60;--b:130}
+.artfill.g5{--a:75;--b:145}
+.artfill.g6{--a:90;--b:160}
+.artfill.g7{--a:105;--b:175}
+.artfill.g8{--a:120;--b:190}
+.artfill.g9{--a:135;--b:205}
+.artfill.g10{--a:150;--b:220}
+.artfill.g11{--a:165;--b:235}
+.artfill.g12{--a:180;--b:250}
+.artfill.g13{--a:195;--b:265}
+.artfill.g14{--a:210;--b:280}
+.artfill.g15{--a:225;--b:295}
+.artfill.g16{--a:240;--b:310}
+.artfill.g17{--a:255;--b:325}
+.artfill.g18{--a:270;--b:340}
+.artfill.g19{--a:285;--b:355}
+.artfill.g20{--a:300;--b:10}
+.artfill.g21{--a:315;--b:25}
+.artfill.g22{--a:330;--b:40}
+.artfill.g23{--a:345;--b:55}
+.artfill[class*=" g"]{background:radial-gradient(120% 140% at 15% 10%,hsl(var(--a) 80% 46%/.85),transparent 55%),radial-gradient(120% 150% at 90% 90%,hsl(var(--b) 85% 42%/.8),transparent 55%),linear-gradient(150deg,hsl(var(--a) 45% 16%),hsl(var(--b) 50% 10%))}
+
+/*s121 design sync: wolf branding, Explore/More, a11y, mobile, perf*/
+:root{--e121-focus:#e7c66a}
+html{-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+img,video{max-width:100%;height:auto}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--e121-focus);outline-offset:2px;border-radius:6px}
+.brand::before,.fl::before{content:"";display:inline-block;width:26px;height:26px;margin-right:8px;vertical-align:-6px;border-radius:8px;background:#000 url(https://entoryx.bond/assets/icons/icon-192.png) center/cover}
+.avatar{background:#000 url(https://entoryx.bond/assets/icons/icon-192.png) center/cover!important;color:transparent!important}
+.e121-explore{min-height:44px}
+.e121-drawer{position:fixed;inset:0;z-index:200;background:rgba(5,5,10,.72);backdrop-filter:blur(6px);overflow:auto;padding:16px}
+.e121-drawer[hidden]{display:none}
+.e121-panel{max-width:680px;margin:24px auto;background:#12121c;border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.e121-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.e121-brand{font-weight:800;letter-spacing:.14em}
+.e121-brand::before{content:"";display:inline-block;width:30px;height:30px;margin-right:9px;vertical-align:-8px;border-radius:9px;background:#000 url(https://entoryx.bond/assets/icons/icon-192.png) center/cover}
+.e121-panel h3{margin:18px 0 8px;color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.e121-links{display:flex;flex-wrap:wrap;gap:8px}
+.e121-links a{min-height:44px;display:inline-flex;align-items:center;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600}
+.e121-links a[aria-current="page"]{border-color:var(--e121-focus);color:var(--e121-focus)}
+.tabbar .e121-more{background:none;border:0;color:inherit;font:inherit;cursor:pointer;min-height:44px;padding:6px 10px}
+.e121-rm{margin-top:8px;min-height:40px}
+[data-e121-clear]{margin-left:auto;min-height:40px}
+.navchip,.btn,.tgl,.mini,.coll-btn,.share-btn{min-height:40px}
+@media(max-width:860px){.tabbar a,.tabbar .e121-more{min-height:48px;flex:1}.tbtn{min-width:44px;min-height:44px}.e121-panel{margin:8px auto;padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(prefers-contrast:more){:root{--mut:#c9c5da;--line:rgba(255,255,255,.28)}}
+.e121-float{position:fixed;right:14px;bottom:86px;z-index:190;border-radius:999px;border:1px solid var(--line);background:#171724;color:var(--txt);padding:10px 18px;font:600 14px inherit;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5)}
