@@ -5,3 +5,4 @@ Disallow: /search
 Disallow: /saved
 Sitemap: https://series.entoryx.bond/sitemap.xml
 Sitemap: https://entoryx.bond/sitemap-index.xml
+# kdrama-drama rebuild 2026-12-16
